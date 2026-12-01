@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Register - AI DocAssist{% endblock %}
+{% block content %}
+<div class="auth-card card shadow-sm mx-auto">
+  <div class="card-body p-4">
+    <h1 class="h4 text-center title">Create an account</h1>
+    <form method="post" class="mt-3">{% csrf_token %}
+      {% for field in form %}
+      <label class="form-label small fw-bold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+      <div class="mb-3">{{ field }}
+        {% for e in field.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        {% if field.help_text %}<div class="form-text small">{{ field.help_text|safe }}</div>{% endif %}
+      </div>
+      {% endfor %}
+      <button class="btn btn-teal w-100" type="submit">REGISTER</button>
+    </form>
+    <p class="text-center small mt-3 mb-0">Already registered? <a href="{% url 'login' %}">Sign in</a></p>
+  </div>
+</div>
+{% endblock %}

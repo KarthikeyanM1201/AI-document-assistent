@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Ask - AI DocAssist{% endblock %}
+{% block content %}
+<h1 class="h4 title">Ask a question about your document</h1>
+{% if not has_docs %}
+<div class="alert alert-warning">You have no <strong>Ready</strong> documents yet. <a href="{% url 'upload' %}">Upload one</a> first.</div>
+{% else %}
+<form method="post">{% csrf_token %}
+  <label class="form-label small fw-bold" for="{{ form.document.id_for_label }}">Select document</label>
+  <div class="mb-3 col-md-6">{{ form.document }}</div>
+  <label class="form-label small fw-bold" for="{{ form.question.id_for_label }}">Your question</label>
+  {{ form.question }}
+  {% for e in form.question.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+  <div class="text-end mt-3"><button class="btn btn-green px-4" type="submit">GET ANSWER</button></div>
+</form>
+{% endif %}
+<h2 class="h6 title mt-4">Recent questions</h2>
+{% for q in recent %}{% with a=q.answers.first %}
+<a class="card mb-2 text-decoration-none text-dark" href="{% if a %}{% url 'answer' a.pk %}{% else %}#{% endif %}"><div class="card-body py-2 small">{{ q.question_text|truncatechars:90 }}</div></a>
+{% endwith %}{% empty %}<p class="text-muted small">No questions yet.</p>{% endfor %}
+{% endblock %}
